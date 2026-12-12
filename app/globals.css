@@ -10,7 +10,11 @@
   --kore-gray: #1A1A1A;
   --kore-white: #FFFFFF;
   --kore-blue: #0A5A8C;
-  --kore-muted: #6B7280;
+  --kore-blue-high: #1E90FF;
+  --kore-cyan: #38BDF8;
+  --kore-muted: #A1A1AA;
+  --kore-emerald: #10B981;
+  --kore-amber: #FBBF24;
   
   --background: #0A0A0A;
   --foreground: #FFFFFF;
@@ -23,14 +27,14 @@
   --secondary: #1A1A1A;
   --secondary-foreground: #FFFFFF;
   --muted: #1A1A1A;
-  --muted-foreground: #6B7280;
+  --muted-foreground: #A1A1AA;
   --accent: #0A5A8C;
   --accent-foreground: #FFFFFF;
   --destructive: #DC2626;
   --destructive-foreground: #FFFFFF;
   --border: #2A2A2A;
   --input: #1A1A1A;
-  --ring: #0A5A8C;
+  --ring: #38BDF8;
   --chart-1: #0A5A8C;
   --chart-2: #FFFFFF;
   --chart-3: #6B7280;
@@ -59,17 +63,17 @@
   --secondary: #1A1A1A;
   --secondary-foreground: #FFFFFF;
   --muted: #1A1A1A;
-  --muted-foreground: #6B7280;
+  --muted-foreground: #A1A1AA;
   --accent: #0A5A8C;
   --accent-foreground: #FFFFFF;
   --destructive: #DC2626;
   --destructive-foreground: #FFFFFF;
   --border: #2A2A2A;
   --input: #1A1A1A;
-  --ring: #0A5A8C;
+  --ring: #38BDF8;
   --chart-1: #0A5A8C;
   --chart-2: #FFFFFF;
-  --chart-3: #6B7280;
+  --chart-3: #A1A1AA;
   --chart-4: #1A1A1A;
   --chart-5: #121212;
   --sidebar: #121212;
@@ -140,6 +144,18 @@
     0%, 100% { transform: translateX(-4%) translateY(0); opacity: 0.5; }
     50% { transform: translateX(4%) translateY(-2%); opacity: 0.8; }
   }
+  --animate-radar-sweep: radar-sweep 4s linear infinite;
+  @keyframes radar-sweep {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  --animate-border-beam: border-beam 6s linear infinite;
+  @keyframes border-beam {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -168,10 +184,19 @@
   }
 }
 
+@layer utilities {
+  .specular-border {
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .aurora-blob,
   .blue-sweep,
-  .wave-drift {
+  .wave-drift,
+  .radar-sweep,
+  .border-beam {
     animation: none !important;
   }
 }

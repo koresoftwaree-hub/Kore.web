@@ -1,16 +1,68 @@
-# v0 sandbox internal files
-__v0_runtime_loader.js
-__v0_devtools.tsx
-__v0_jsx-dev-runtime.ts
-.snowflake/
-.v0-trash/
-.vercel/
-next.user-config.*
+# Dependencias
+/node_modules
+/.pnp
+.pnp.*
 
-# Environment variables
+# Compilados de Next.js y exportación estática
+/.next/
+/out/
+
+# Caché y logs de Firebase Hosting
+/.firebase/
+firebase-debug.log
+firebase-debug.*.log
+
+# Variables de entorno
+.env
 .env*.local
 
-# Common ignores
-node_modules
-.next/
+# Logs de sistema y gestores de paquetes
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Sistema operativo (Windows / macOS)
 .DS_Store
+Thumbs.db
+*.pem# Dependencias
+/node_modules
+/.pnp
+.pnp.*
+
+# Compilados de Next.js y exportación estática
+/.next/
+/out/
+
+# Caché y logs de Firebase Hosting
+/.firebase/
+firebase-debug.log
+firebase-debug.*.log
+
+# Variables de entorno
+.env
+.env*.local
+
+# Logs de sistema y gestores de paquetes
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Sistema operativo (Windows / macOS)
+.DS_Store
+Thumbs.db
+*.pem
+# Skills y configuración local de agentes IA
+.agent/
+.agents/
+.clinerules/
+.roo/
