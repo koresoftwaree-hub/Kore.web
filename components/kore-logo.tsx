@@ -4,12 +4,14 @@ interface KoreLogoProps {
   className?: string
   size?: "sm" | "md" | "lg" | "xl"
   variant?: "full" | "compact"
+  dotClassName?: string
 }
 
 export function KoreLogo({
   className = "",
   size = "md",
   variant = "full",
+  dotClassName,
 }: KoreLogoProps) {
   const sizes = {
     sm: "text-2xl",
@@ -24,7 +26,7 @@ export function KoreLogo({
       style={{ fontFamily: "var(--font-heading)" }}
     >
       <span className="text-white">{variant === "compact" ? "k" : "kore"}</span>
-      <span className="text-[#38BDF8]">.</span>
+      <span className={dotClassName ?? "text-[#38BDF8]"}>.</span>
     </div>
   )
 }

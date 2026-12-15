@@ -2,119 +2,164 @@
 
 import Link from "next/link"
 import { KoreLogo } from "@/components/kore-logo"
-import { Download, Globe, Instagram, ArrowLeft } from "lucide-react"
-import { WhatsAppIcon } from "@/components/icons/whatsapp-icon"
-import { downloadVCard, KORE_CONTACT } from "@/lib/vcard"
+import { Globe, ArrowUpRight } from "lucide-react"
+import { FaWhatsapp, FaInstagram } from "react-icons/fa"
+import { motion } from "motion/react"
+
+const EASE = [0.22, 1, 0.36, 1] as const
+
+const WHATSAPP_LINKS =
+  "https://wa.me/5492216714779?text=Hola%2C%20vengo%20desde%20los%20enlaces%20de%20Kore%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n"
+
+const INSTAGRAM_URL =
+  "https://www.instagram.com/digital.kore?igsh=MTNvdzE0aWdvMHVrNQ=="
 
 export function LinksClient() {
   return (
-    <div className="min-h-screen bg-[#0A0A0A] text-white flex flex-col justify-between p-6 sm:p-8 relative">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-lg h-72 bg-[#0A5A8C]/15 blur-3xl pointer-events-none rounded-full" />
+    <div className="min-h-[100dvh] bg-[#0A0A0A] text-white flex flex-col justify-between px-6 py-12 relative overflow-hidden">
+      {/* Resplandor radial ambiental sutil sin desenfoque pesado */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_at_top,rgba(14,107,165,0.24),transparent_70%)] pointer-events-none"
+      />
 
-      {/* Top back */}
-      <div className="w-full max-w-md mx-auto flex items-center justify-between mb-6 z-10">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 text-sm text-[#A1A1AA] hover:text-white transition-colors"
+      {/* Contenedor principal centrado */}
+      <main className="w-full max-w-md mx-auto my-auto flex flex-col items-center relative z-10">
+        {/* Logo libre sin caja */}
+        <motion.div
+          initial={{ opacity: 0, y: 14, scale: 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.5, ease: EASE }}
+          className="mb-5"
         >
-          <ArrowLeft size={16} />
-          Volver a la web
-        </Link>
-        <span className="text-xs uppercase tracking-wider text-[#A1A1AA] font-mono border border-[#2A2A2A] px-2 py-0.5 rounded">
-          /links
-        </span>
-      </div>
+          <KoreLogo size="lg" />
+        </motion.div>
 
-      {/* Container */}
-      <div className="w-full max-w-md mx-auto flex-1 flex flex-col items-center z-10">
-        <div className="text-center mb-8 flex flex-col items-center">
-          <div className="p-4 rounded-2xl bg-[#121212] border border-[#38BDF8]/20 mb-4 shadow-[0_0_25px_rgba(10,90,140,0.3)]">
-            <KoreLogo size="md" />
-          </div>
+        {/* Título y bajada */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.08, ease: EASE }}
+          className="text-center mb-9"
+        >
           <h1
-            className="text-xl sm:text-2xl font-bold tracking-tight text-white mb-2"
+            className="text-2xl sm:text-[1.75rem] font-bold tracking-tight text-white leading-snug mb-2.5"
             style={{ fontFamily: "var(--font-heading)" }}
           >
-            kore. Captación Local
+            Tu negocio, primero en tu ciudad.
           </h1>
-          <p className="text-sm text-[#A1A1AA] max-w-xs leading-relaxed">
-            Sistema de captación local, posicionamiento omnicanal y visibilidad digital para comercios.
+          <p className="text-sm sm:text-base text-[#A1A1AA] max-w-xs mx-auto leading-relaxed">
+            Web rápida, Google Maps y reseñas conectados directo a tu WhatsApp.
           </p>
-        </div>
+        </motion.div>
 
-        {/* Links */}
-        <div className="w-full space-y-3">
-          <a
-            href="https://wa.me/5492216714779?text=Hola%2C%20vengo%20desde%20los%20enlaces%20de%20Kore%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n"
+        {/* Enlaces principales */}
+        <div className="w-full space-y-3.5">
+          {/* 1. WhatsApp */}
+          <motion.a
+            href={WHATSAPP_LINKS}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full p-4 rounded-xl bg-gradient-to-r from-[#0A5A8C] to-[#1E90FF] hover:from-[#0E6EA8] hover:to-[#38BDF8] text-white flex items-center justify-between transition-all border border-[#38BDF8]/30 shadow-[0_0_24px_rgba(10,90,140,0.4)] hover:scale-[1.01]"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.16, ease: EASE }}
+            whileHover={{ scale: 1.015 }}
+            whileTap={{ scale: 0.985 }}
+            className="w-full p-4 rounded-2xl bg-gradient-to-r from-[#0A5A8C] via-[#0E6EA8] to-[#1E90FF] hover:from-[#0E6EA8] hover:to-[#38BDF8] text-white flex items-center justify-between transition-colors duration-300 border border-[#38BDF8]/40 shadow-[0_0_26px_rgba(10,90,140,0.42)] group"
           >
             <div className="flex items-center gap-3.5">
-              <div className="p-2 bg-white/10 rounded-lg">
-                <WhatsAppIcon size={20} className="text-white" />
+              <div className="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                <FaWhatsapp className="w-5 h-5 text-white" />
               </div>
               <div className="text-left">
-                <div className="font-medium text-sm text-white">Hablar por WhatsApp</div>
-                <div className="text-xs text-white/90">Atención directa</div>
+                <div className="font-semibold text-sm sm:text-[15px] text-white">
+                  Hablar por WhatsApp
+                </div>
+                <div className="text-xs text-white/85">
+                  Atención directa y consulta sin vueltas
+                </div>
               </div>
             </div>
-            <span className="text-xs font-semibold bg-white/20 px-2.5 py-1 rounded-full">Directo</span>
-          </a>
+            <ArrowUpRight
+              size={18}
+              className="text-white/80 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0"
+            />
+          </motion.a>
 
-          <button
-            onClick={() => downloadVCard(KORE_CONTACT)}
-            className="w-full p-4 rounded-xl bg-[#121212] hover:bg-[#1A1A1A] text-white flex items-center justify-between transition-all border border-[#2A2A2A] hover:border-[#38BDF8]/40 hover:scale-[1.01] group text-left cursor-pointer"
+          {/* 2. Sitio Web Oficial */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.24, ease: EASE }}
+            whileHover={{ scale: 1.015 }}
+            whileTap={{ scale: 0.985 }}
           >
-            <div className="flex items-center gap-3.5">
-              <div className="p-2 bg-[#1A1A1A] group-hover:bg-[#0A5A8C]/20 rounded-lg transition-colors">
-                <Download size={20} className="text-[#38BDF8] group-hover:text-white transition-colors" />
+            <Link
+              href="/"
+              className="w-full p-4 rounded-2xl bg-[#121214] hover:bg-[#17171A] text-white flex items-center justify-between transition-colors duration-300 border border-[#2A2A2A] hover:border-[#38BDF8]/40 group"
+            >
+              <div className="flex items-center gap-3.5">
+                <div className="w-10 h-10 rounded-xl bg-[#1A1A1E] border border-white/5 flex items-center justify-center shrink-0">
+                  <Globe className="w-5 h-5 text-[#38BDF8]" />
+                </div>
+                <div className="text-left">
+                  <div className="font-semibold text-sm sm:text-[15px] text-white">
+                    Sitio Web Oficial
+                  </div>
+                  <div className="text-xs text-[#A1A1AA]">
+                    Conocé el sistema completo y casos reales
+                  </div>
+                </div>
               </div>
-              <div>
-                <div className="font-medium text-sm text-white">Guardar Contacto en el Móvil</div>
-                <div className="text-xs text-[#A1A1AA]">Descargar tarjeta de contacto (.vcf)</div>
-              </div>
-            </div>
-            <span className="text-xs font-mono text-[#A1A1AA] group-hover:text-white transition-colors">.vcf</span>
-          </button>
+              <ArrowUpRight
+                size={18}
+                className="text-[#6B7280] group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0"
+              />
+            </Link>
+          </motion.div>
 
-          <Link
-            href="/"
-            className="w-full p-4 rounded-xl bg-[#121212] hover:bg-[#1A1A1A] text-white flex items-center justify-between transition-all border border-[#2A2A2A] hover:border-[#38BDF8]/40 hover:scale-[1.01] group"
-          >
-            <div className="flex items-center gap-3.5">
-              <div className="p-2 bg-[#1A1A1A] rounded-lg">
-                <Globe size={20} className="text-[#A1A1AA] group-hover:text-white transition-colors" />
-              </div>
-              <div>
-                <div className="font-medium text-sm text-white">Sitio Web Oficial</div>
-                <div className="text-xs text-[#A1A1AA]">Conocé el sistema completo y casos</div>
-              </div>
-            </div>
-          </Link>
-
-          <a
-            href="https://www.instagram.com/digital.kore?igsh=MTNvdzE0aWdvMHVrNQ=="
+          {/* 3. Instagram */}
+          <motion.a
+            href={INSTAGRAM_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full p-4 rounded-xl bg-[#121212] hover:bg-[#1A1A1A] text-white flex items-center justify-between transition-all border border-[#2A2A2A] hover:border-[#38BDF8]/40 hover:scale-[1.01] group"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.32, ease: EASE }}
+            whileHover={{ scale: 1.015 }}
+            whileTap={{ scale: 0.985 }}
+            className="w-full p-4 rounded-2xl bg-[#121214] hover:bg-[#17171A] text-white flex items-center justify-between transition-colors duration-300 border border-[#2A2A2A] hover:border-[#38BDF8]/40 group"
           >
             <div className="flex items-center gap-3.5">
-              <div className="p-2 bg-[#1A1A1A] rounded-lg">
-                <Instagram size={20} className="text-[#6B7280] group-hover:text-white transition-colors" />
+              <div className="w-10 h-10 rounded-xl bg-[#1A1A1E] border border-white/5 flex items-center justify-center shrink-0">
+                <FaInstagram className="w-5 h-5 text-[#A1A1AA] group-hover:text-white transition-colors" />
               </div>
-              <div>
-                <div className="font-medium text-sm text-white">Instagram @digital.kore</div>
-                <div className="text-xs text-[#6B7280]">Comunidad y contenido</div>
+              <div className="text-left">
+                <div className="font-semibold text-sm sm:text-[15px] text-white">
+                  Instagram @digital.kore
+                </div>
+                <div className="text-xs text-[#A1A1AA]">
+                  Trabajos recientes y contenido
+                </div>
               </div>
             </div>
-          </a>
+            <ArrowUpRight
+              size={18}
+              className="text-[#6B7280] group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0"
+            />
+          </motion.a>
         </div>
-      </div>
+      </main>
 
-      <footer className="w-full max-w-md mx-auto text-center pt-8 pb-4 text-xs text-[#6B7280] z-10">
-        <p>© 2026 kore. — Infraestructura digital propia.</p>
-      </footer>
+      {/* Pie minimalista */}
+      <motion.footer
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.5, delay: 0.42 }}
+        className="w-full max-w-md mx-auto text-center pt-10 text-xs text-[#6B7280] relative z-10"
+      >
+        <p>© 2026 kore. Todos los derechos reservados.</p>
+      </motion.footer>
     </div>
   )
 }

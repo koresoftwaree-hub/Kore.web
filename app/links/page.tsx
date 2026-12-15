@@ -3,7 +3,7 @@ import { LinksClient } from "./links-client"
 
 export const metadata: Metadata = {
   title: "kore. | Enlaces",
-  description: "Acceso directo a todos los canales oficiales de kore. Sistema de Captación Local.",
+  description: "Acceso directo a WhatsApp, sitio web y redes oficiales de kore.",
   robots: {
     index: false,
     follow: true,
