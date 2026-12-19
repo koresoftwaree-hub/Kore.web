@@ -59,16 +59,25 @@ export function HeroSection({ isSwitched, onToggleSwitch, dotRef }: HeroSectionP
       {/* CONTENIDO EDITORIAL DE LA PORTADA */}
       <div className="relative z-10 w-full max-w-5xl mx-auto flex flex-col items-center text-center -translate-y-2 sm:-translate-y-4 select-none">
 
-        {/* TÍTULO kore. / k. CON INTERRUPTOR */}
+        {/* WORDMARK kore. / k. CON INTERRUPTOR */}
         <div className="relative inline-flex items-baseline justify-center px-2 sm:px-4 mb-7 sm:mb-10">
           <motion.div
             animate={{ x: isSwitched ? oreWidth / 2 : 0 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="relative inline-flex items-baseline justify-center"
           >
-            <h1
+            <div
+              role="button"
+              tabIndex={0}
               onClick={onToggleSwitch}
-              className="text-[5.5rem] xs:text-[6.5rem] sm:text-[9rem] md:text-[11.5rem] lg:text-[14rem] font-heading font-bold tracking-tighter leading-none text-white flex items-baseline cursor-pointer antialiased"
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault()
+                  onToggleSwitch()
+                }
+              }}
+              aria-label="Alternar vista de marca kore."
+              className="text-[5.5rem] xs:text-[6.5rem] sm:text-[9rem] md:text-[11.5rem] lg:text-[14rem] font-heading font-bold tracking-tighter leading-none text-white flex items-baseline cursor-pointer antialiased focus:outline-none"
               style={{
                 fontFamily: "var(--font-heading)",
                 textRendering: "geometricPrecision",
@@ -138,11 +147,11 @@ export function HeroSection({ isSwitched, onToggleSwitch, dotRef }: HeroSectionP
               >
                 .
               </motion.span>
-            </h1>
+            </div>
           </motion.div>
         </div>
 
-        {/* MANIFIESTO Y BOTÓN WHATSAPP */}
+        {/* MANIFIESTO (H1 SEMÁNTICO) Y BOTÓN WHATSAPP */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: dotLanded ? 1 : 0, y: dotLanded ? 0 : 14 }}
@@ -152,13 +161,13 @@ export function HeroSection({ isSwitched, onToggleSwitch, dotRef }: HeroSectionP
           <p className="text-base sm:text-xl font-semibold text-white tracking-tight">
             No hacemos páginas sueltas.
           </p>
-          <p
-            className={`mt-2 text-sm sm:text-lg leading-relaxed tracking-tight transition-colors duration-500 ${
+          <h1
+            className={`mt-2 text-sm sm:text-lg font-normal leading-relaxed tracking-tight transition-colors duration-500 ${
               isSwitched ? "text-[#A1A1AA]" : "text-white/90"
             }`}
           >
             Generamos y trabajamos sobre el sistema que hace que tu negocio sea la primera opción en tu ciudad.
-          </p>
+          </h1>
 
           <motion.a
             href={WHATSAPP_HERO}

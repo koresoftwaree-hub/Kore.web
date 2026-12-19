@@ -11,7 +11,7 @@ import { motion } from "motion/react"
 const faqs = [
   {
     q: "¿Cuánto tiempo demora la implementación completa del sistema?",
-    a: "La puesta en marcha completa (sitio web de alta velocidad, optimización y verificación de fichas en Google Maps y entrega de la placa física NFC grabada) toma entre 7 dias, o menos segun demanda.",
+    a: "La puesta en marcha completa (sitio web de alta velocidad, optimización y verificación de fichas en Google Maps y entrega de la placa física NFC grabada) toma entre 7 días, o menos según demanda.",
   },
   {
     q: "¿Tengo que saber de programación o tecnología para usarlo?",
@@ -25,11 +25,11 @@ const faqs = [
     q: "¿Por qué es mejor tener una web propia que depender solo de Instagram o Linktree?",
     a: "En Instagram el contenido desaparece y el algoritmo decide quién te ve. Linktree es un servicio ajeno que cobra mensualidades y no te posiciona en Google. Con tu web y /links bajo tu propio dominio (.com), tu negocio gana autoridad, carga en menos de un segundo y capta a quien busca en Google o consulta a una IA.",
   },
-{
+  {
     q: "¿Tiene un costo de mantenimiento mensual?",
     a: "Sí, el sistema cuenta con un abono mensual accesible para que vos no tengas que ocuparte de nada técnico. Incluye el funcionamiento continuo de tu web y tu dominio, cambios rápidos cuando necesites actualizar horarios, fotos o servicios, el seguimiento de tu perfil en Google Maps y cambios en la web. Vos te enfocás en atender tu negocio y nosotros mantenemos todo andando y al día.",
   },
- {
+  {
     q: "¿Por qué importa tanto que mis clientes dejen reseñas de 5 estrellas?",
     a: "Acondicionar bien tu web y tu perfil de Google es la base indispensable, pero es la mitad del trabajo. Por cómo funcionan hoy Google Maps y los agentes de IA, cuando dos negocios ofrecen lo mismo en la zona, siempre muestran y recomiendan primero al que demuestra confianza real y reciente de sus clientes. Cada reseña de 5 estrellas confirma que tu local cumple lo que promete, te hace subir posiciones frente a la competencia y termina de convencer a quien está buscando dónde ir. Por eso mismo incluimos la placa NFC en tu mostrador: para que sumar esas 5 estrellas todos los días sea cuestión de un toque.",
   },
@@ -37,7 +37,10 @@ const faqs = [
 
 export function FAQSection() {
   return (
-    <section id="faq" className="py-24 px-6 lg:px-12 border-t border-[#2A2A2A] bg-[#0A0A0A] relative overflow-hidden">
+    <section
+      id="faq"
+      className="scroll-mt-20 py-24 px-6 lg:px-12 border-t border-[#2A2A2A] bg-[#0A0A0A] relative overflow-hidden"
+    >
       <div className="max-w-4xl mx-auto relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

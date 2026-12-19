@@ -1,33 +1,23 @@
-# kore. — Sistema de Captación Local y Visibilidad Digital
+# kore.
 
-> kore. es una solución integral de presencia digital y captación de clientes de proximidad para comercios, locales gastronómicos, centros de salud y estudios profesionales.
+> Sistema de visibilidad local y desarrollo web para comercios, talleres, concesionarias y profesionales en La Plata, Buenos Aires, Argentina.
 
-## Propuesta de Valor
-Permitir que los comercios locales dominen las búsquedas geolocalizadas ("cerca de mí"), capturen reseñas masivas de 5 estrellas en su mostrador y conviertan visitas en clientes recurrentes mediante infraestructura técnica propia de alta velocidad, sin depender exclusivamente del algoritmo de Instagram o de plataformas de terceros con comisiones abusivas.
+## Qué hacemos
+- Desarrollo de sitios web ultrarrápidos con dominio propio (.com.ar / .com) y botones directos a WhatsApp.
+- Páginas propias de enlaces (`/links`) sin abonos de terceros.
+- Optimización y gestión de perfiles en Google Maps, Waze y Apple Maps.
+- Provisión de placas físicas inteligentes NFC + QR para mostrador orientadas a multiplicar reseñas de 5 estrellas en Google.
+- Estructuración de datos comerciales para que los agentes de IA encuentren y recomienden al negocio en búsquedas locales.
 
-## Los 4 Pilares del Sistema
-1. **Web Ultrarrápida + Dominio Propio + /links soberano:**
-   - Sitio estático optimizado para carga en menos de 1 segundo.
-   - Centro de enlaces propio bajo el dominio de la marca (reemplazo sin costos de Linktree).
-   - Máxima puntuación en Core Web Vitals y retención de tráfico directo.
+## Área de cobertura
+La Plata, City Bell, Lisandro Olmos, Tolosa, Ensenada y alrededores (Provincia de Buenos Aires, Argentina).
 
-2. **Posicionamiento Omnicanal en Mapas, GPS e Inteligencia Artificial (GEO):**
-   - Fichas verificadas y sincronizadas en Google Maps, Apple Maps y Waze.
-   - Integración para sistemas de navegación de automóviles.
-   - Optimización semántica para motores de búsqueda de IA (ChatGPT, Google Gemini, Perplexity).
+## Casos activos
+- D'Arcangelo Automotores (Concesionaria Multimarca, Olmos, La Plata): https://darcangeloautomotores.com.ar
+- Espinosa Equipamientos (Equipamientos Vehiculares, Av. 44, La Plata): https://espinosaequipamientos.com.ar
 
-3. **Placa Física Inteligente NFC + QR en Mostrador:**
-   - Dispositivo físico en mostrador para captura inmediata de reseñas.
-   - El cliente apoya su smartphone y se abre directo el flujo de valoración de 5 estrellas en Google en menos de 3 segundos.
-   - Multiplica la reputación local sin fricción para el cliente.
-
-4. **Ventajas Extra e Infraestructura de Barrio:**
-   - Botón directo para guardar contacto (.vcf) en la agenda telefónica del cliente con un clic.
-   - Estudio y monitoreo de competencia local en la zona de influencia.
-   - Red de comercios aliados y derivación cruzada de clientes.
-   - Métricas transparentes sin dashboards incomprensibles.
-
-## Contacto Institucional
-- WhatsApp: +54 9 221 671-4779
-- Correo Electrónico: kore.softwaree@gmail.com
-- Ubicación: La Plata / Buenos Aires, Argentina
+## Contacto directo
+- Sitio web: https://digital-kore.com.ar/
+- WhatsApp: https://wa.me/5492216714779
+- Instagram: https://www.instagram.com/digital.kore
+- Email: kore.softwaree@gmail.com

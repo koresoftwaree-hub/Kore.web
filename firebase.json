@@ -1,18 +1,23 @@
 {
   "hosting": [
     {
-      "site": "kore-web",
+      "site": "digital-kore",
       "public": "out",
       "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
       "cleanUrls": true,
       "trailingSlash": true
     },
     {
-      "site": "digital-kore",
+      "site": "kore-web",
       "public": "out",
       "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
-      "cleanUrls": true,
-      "trailingSlash": true
+      "redirects": [
+        {
+          "source": "**",
+          "destination": "https://digital-kore.com.ar",
+          "type": 301
+        }
+      ]
     }
   ]
 }

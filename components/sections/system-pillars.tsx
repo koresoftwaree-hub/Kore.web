@@ -171,10 +171,14 @@ function ChannelsSyncList() {
 }
 
 export function SystemPillars() {
+  const sectionRef = useRef<HTMLElement>(null)
+  const isSectionInView = useInView(sectionRef, { amount: 0.1 })
+
   return (
     <section
+      ref={sectionRef}
       id="sistema"
-      className="py-24 px-6 lg:px-12 border-t border-[#2A2A2A] bg-[#0A0A0A] relative overflow-hidden"
+      className="scroll-mt-20 py-24 px-6 lg:px-12 border-t border-[#2A2A2A] bg-[#0A0A0A] relative overflow-hidden"
     >
       <div className="max-w-6xl mx-auto relative z-10">
         {/* Encabezado */}
@@ -206,8 +210,12 @@ export function SystemPillars() {
             <div className="w-2.5 h-2.5 rounded-full border border-[#38BDF8] bg-[#0A5A8C] shadow-[0_0_10px_#38BDF8]" />
             <div className="relative w-[1px] flex-1 bg-[#2A2A2A] overflow-hidden my-3">
               <motion.div
-                animate={{ y: ["-100%", "200%"] }}
-                transition={{ duration: 2.8, repeat: Infinity, ease: "linear" }}
+                animate={isSectionInView ? { y: ["-100%", "200%"] } : { y: "-100%" }}
+                transition={{
+                  duration: 2.8,
+                  repeat: isSectionInView ? Infinity : 0,
+                  ease: "linear",
+                }}
                 className="absolute top-0 left-0 right-0 h-28 bg-gradient-to-b from-transparent via-[#38BDF8] to-transparent shadow-[0_0_12px_#38BDF8]"
               />
             </div>
@@ -263,8 +271,12 @@ export function SystemPillars() {
             <div className="w-2 h-2 rounded-full border border-[#38BDF8] bg-[#0A5A8C]" />
             <div className="relative w-[2px] h-10 bg-[#2A2A2A] overflow-hidden">
               <motion.div
-                animate={{ y: ["-100%", "200%"] }}
-                transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+                animate={isSectionInView ? { y: ["-100%", "200%"] } : { y: "-100%" }}
+                transition={{
+                  duration: 2,
+                  repeat: isSectionInView ? Infinity : 0,
+                  ease: "linear",
+                }}
                 className="absolute top-0 left-0 right-0 h-6 bg-gradient-to-b from-transparent via-[#38BDF8] to-transparent shadow-[0_0_8px_#38BDF8]"
               />
             </div>
